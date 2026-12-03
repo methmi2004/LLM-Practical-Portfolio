@@ -1,12 +1,12 @@
-\# Lab Sheet 4 – Fine-Tuning an LLM Using LoRA/QLoRA
+# Fine-Tuning an LLM Using LoRA/QLoRA
 
 
 
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
-This project demonstrates how to fine-tune a small, instruction-tuned Large Language Model (LLM) using \*\*LoRA (Low-Rank Adaptation)\*\* and \*\*QLoRA (Quantized Low-Rank Adaptation)\*\*.
+This project demonstrates how to fine-tune a small, instruction-tuned Large Language Model (LLM) using **LoRA (Low-Rank Adaptation)** and **QLoRA (Quantized Low-Rank Adaptation)**.
 
 
 
@@ -14,7 +14,7 @@ The main purpose of this practical is to customize a pre-trained language model 
 
 
 
-For this experiment, the selected domain is a \*\*Computer Shop Assistant\*\*. The model is trained using a small dataset containing 30 question-and-answer pairs about computer products, accessories, laptop repairs, software installation, and customer services.
+For this experiment, the selected domain is a **Computer Shop Assistant**. The model is trained using a small dataset containing 30 question-and-answer pairs about computer products, accessories, laptop repairs, software installation, and customer services.
 
 
 
@@ -26,7 +26,7 @@ After training, the original model and fine-tuned model are tested using the sam
 
 
 
-\## 2. Project Objectives
+## 2. Project Objectives
 
 
 
@@ -34,29 +34,29 @@ The main objectives of this practical are:
 
 
 
-\- Install the required libraries for LLM fine-tuning.
+- Install the required libraries for LLM fine-tuning.
 
-\- Check GPU availability and identify its type and memory.
+- Check GPU availability and identify its type and memory.
 
-\- Select a small instruction-tuned causal language model.
+- Select a small instruction-tuned causal language model.
 
-\- Create a domain-specific dataset containing at least 30 question-and-answer pairs.
+- Create a domain-specific dataset containing at least 30 question-and-answer pairs.
 
-\- Configure LoRA using the PEFT library.
+- Configure LoRA using the PEFT library.
 
-\- Apply 4-bit quantization to reduce memory requirements.
+- Apply 4-bit quantization to reduce memory requirements.
 
-\- Fine-tune the model using supervised fine-tuning with TRL's SFTTrainer.
+- Fine-tune the model using supervised fine-tuning with TRL's SFTTrainer.
 
-\- Test the original and fine-tuned models using the same questions.
+- Test the original and fine-tuned models using the same questions.
 
-\- Evaluate the responses to questions that were not included in the training dataset.
+- Evaluate the responses to questions that were not included in the training dataset.
 
-\- Save the fine-tuned model for future use.
+- Save the fine-tuned model for future use.
 
 
 
-\## 3. Technologies and Libraries
+## 3. Technologies and Libraries
 
 
 
@@ -65,32 +65,21 @@ The following technologies and libraries are used in this project.
 
 
 | Technology / Library | Purpose |
-
 |---|---|
-
 | Python | Main programming language |
-
 | Google Colab | Development and execution environment |
-
 | PyTorch | Deep learning framework |
-
 | Transformers | Loading and using the pre-trained language model |
-
 | Hugging Face Datasets | Creating and managing the dataset |
-
 | PEFT | Implementing parameter-efficient fine-tuning |
-
 | TRL | Supervised fine-tuning using SFTTrainer |
-
 | Accelerate | Managing model execution and hardware |
-
 | BitsAndBytes | 4-bit model quantization |
-
 | Qwen2.5-0.5B-Instruct | Selected pre-trained language model |
 
 
 
-\## 4. Development Environment
+## 4. Development Environment
 
 
 
@@ -102,7 +91,7 @@ A GPU is useful for LLM fine-tuning because it accelerates mathematical operatio
 
 
 
-\### GPU Configuration
+### GPU Configuration
 
 
 
@@ -152,11 +141,11 @@ else:
 
 
 
-\*\*Actual GPU information:\*\* Record the GPU name and memory displayed by your Google Colab environment.
+**Actual GPU information:** Record the GPU name and memory displayed by your Google Colab environment.
 
 
 
-\## 5. Installation of Required Libraries
+## 5. Installation of Required Libraries
 
 
 
@@ -176,7 +165,7 @@ These libraries provide the tools needed for model loading, dataset preparation,
 
 
 
-\## 6. Selected Pre-trained Language Model
+## 6. Selected Pre-trained Language Model
 
 
 
@@ -184,7 +173,7 @@ The selected model is:
 
 
 
-\*\*Qwen/Qwen2.5-0.5B-Instruct\*\*
+**Qwen/Qwen2.5-0.5B-Instruct**
 
 
 
@@ -200,7 +189,7 @@ The tokenizer and model are loaded using the Hugging Face Transformers library.
 
 
 
-\## 7. Dataset Preparation
+## 7. Dataset Preparation
 
 
 
@@ -212,27 +201,27 @@ The dataset focuses on common customer questions about:
 
 
 
-\- Laptop and desktop computer sales.
+- Laptop and desktop computer sales.
 
-\- Computer accessories.
+- Computer accessories.
 
-\- Keyboards, mice, monitors, and printers.
+- Keyboards, mice, monitors, and printers.
 
-\- Laptop repairs and screen replacement.
+- Laptop repairs and screen replacement.
 
-\- RAM and SSD upgrades.
+- RAM and SSD upgrades.
 
-\- Software installation.
+- Software installation.
 
-\- Windows installation.
+- Windows installation.
 
-\- Virus removal.
+- Virus removal.
 
-\- Data recovery.
+- Data recovery.
 
-\- Product warranties and returns.
+- Product warranties and returns.
 
-\- Computer recommendations.
+- Computer recommendations.
 
 
 
@@ -248,7 +237,7 @@ This allows the model to learn from user questions and expected assistant respon
 
 
 
-\## 8. Model Quantization Using QLoRA
+## 8. Model Quantization Using QLoRA
 
 
 
@@ -264,13 +253,13 @@ The main benefits of quantization are:
 
 
 
-\- Reducing model memory requirements.
+- Reducing model memory requirements.
 
-\- Making model loading more efficient.
+- Making model loading more efficient.
 
-\- Supporting fine-tuning on limited GPU resources.
+- Supporting fine-tuning on limited GPU resources.
 
-\- Reducing the computational requirements of experimentation.
+- Reducing the computational requirements of experimentation.
 
 
 
@@ -278,7 +267,7 @@ QLoRA combines quantization with LoRA-based parameter-efficient fine-tuning.
 
 
 
-\## 9. LoRA Configuration
+## 9. LoRA Configuration
 
 
 
@@ -295,28 +284,20 @@ The configuration used in this experiment includes:
 
 
 | Parameter | Value |
-
 |---|---|
-
 | Rank (r) | 8 |
-
 | LoRA Alpha | 16 |
-
 | LoRA Dropout | 0.05 |
-
 | Bias | none |
-
 | Task Type | CAUSAL\_LM |
-
 | Target Modules | q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj |
-
 
 
 LoRA reduces the number of trainable parameters and makes fine-tuning more memory-efficient.
 
 
 
-\## 10. Supervised Fine-Tuning
+## 10. Supervised Fine-Tuning
 
 
 
@@ -329,23 +310,14 @@ The training configuration includes:
 
 
 | Training Parameter | Value |
-
 |---|---|
-
 | Number of epochs | 3 |
-
 | Batch size | 2 |
-
 | Gradient accumulation steps | 4 |
-
 | Learning rate | 0.0002 |
-
 | Maximum sequence length | 512 |
-
 | Logging steps | 5 |
-
 | Optimizer precision flags | FP16 disabled, BF16 disabled |
-
 
 
 The FP16 and BF16 training flags are disabled in this configuration to avoid the mixed-precision gradient-scaler error encountered during the experiment.
@@ -360,7 +332,7 @@ Training loss and progress information are monitored to observe the training pro
 
 
 
-\## 11. Model Evaluation
+## 11. Model Evaluation
 
 
 
@@ -392,7 +364,7 @@ The same questions are provided to both models to make the comparison consistent
 
 
 
-\### Evaluation Criteria
+### Evaluation Criteria
 
 
 
@@ -400,21 +372,21 @@ The responses are evaluated based on:
 
 
 
-\- Relevance to the question.
+- Relevance to the question.
 
-\- Accuracy of the information.
+- Accuracy of the information.
 
-\- Domain-specific knowledge.
+- Domain-specific knowledge.
 
-\- Clarity of the response.
+- Clarity of the response.
 
-\- Helpfulness of the generated answer.
+- Helpfulness of the generated answer.
 
-\- Ability to respond to unseen questions.
+- Ability to respond to unseen questions.
 
 
 
-\## 12. Original Model vs Fine-Tuned Model
+## 12. Original Model vs Fine-Tuned Model
 
 
 
@@ -430,7 +402,7 @@ The comparison helps identify whether fine-tuning improves the model's ability t
 
 
 
-\### Results
+### Results
 
 
 
@@ -439,26 +411,19 @@ The following table can be completed using the actual outputs generated during t
 
 
 | Test Question | Original Model | Fine-Tuned Model | Observation |
-
 |---|---|---|---|
-
 | Laptop recommendation for a university student | Generated response | Generated response | Compare relevance |
-
 | Computer for video editing | Generated response | Generated response | Compare helpfulness |
-
 | Slow laptop troubleshooting | Generated response | Generated response | Compare suggestions |
-
 | Online meeting accessories | Generated response | Generated response | Compare domain knowledge |
-
 | Second-hand laptop purchasing advice | Generated response | Generated response | Compare response quality |
-
 
 
 The actual model responses should be added to the table after completing the experiment.
 
 
 
-\## 13. Saving the Fine-Tuned Model
+## 13. Saving the Fine-Tuned Model
 
 
 
@@ -490,7 +455,7 @@ The original Qwen2.5-0.5B-Instruct model is still required when loading the adap
 
 
 
-\## 14. Project Structure
+## 14. Project Structure
 
 
 
@@ -512,19 +477,19 @@ LLM-LoRA-Fine-Tuning/
 
 &#x20;   └──  Fine\_Tuning\_LLM\_LoRA.ipynb```
 
+```
 
-
-\### File Descriptions
-
-
-
-\- `README.md` – Project documentation and instructions.
-
-\- `Fine\_Tuning\_LLM\_LoRA.ipynb` – Google Colab notebook containing the complete implementation.
+### File Descriptions
 
 
 
-\## 15. Limitations
+- `README.md` – Project documentation and instructions.
+
+- `Fine\_Tuning\_LLM\_LoRA.ipynb` – Google Colab notebook containing the complete implementation.
+
+
+
+## 15. Limitations
 
 
 
@@ -532,21 +497,21 @@ Although the experiment demonstrates domain-specific fine-tuning, it has some li
 
 
 
-\- The dataset contains only 30 examples, which is relatively small for training a language model.
+- The dataset contains only 30 examples, which is relatively small for training a language model.
 
-\- The model may not generalize well to questions outside the training domain.
+- The model may not generalize well to questions outside the training domain.
 
-\- The generated responses may contain incorrect or incomplete information.
+- The generated responses may contain incorrect or incomplete information.
 
-\- The model is not connected to a real computer-shop inventory or product database.
+- The model is not connected to a real computer-shop inventory or product database.
 
-\- Fine-tuning does not guarantee that every generated response will be accurate.
+- Fine-tuning does not guarantee that every generated response will be accurate.
 
-\- The experiment is intended for educational purposes rather than production-level customer support.
+- The experiment is intended for educational purposes rather than production-level customer support.
 
 
 
-\## 16. Conclusion
+## 16. Conclusion
 
 
 
