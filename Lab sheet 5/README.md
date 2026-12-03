@@ -1,12 +1,12 @@
 
 
-\# University AI Assistant
+# University AI Assistant
 
 
 
 
 
-\### 1. Project Description
+### 1. Project Description
 
 
 
@@ -28,55 +28,54 @@ the accuracy and relevance of retrieved information.
 
 
 
-\### 2. Technologies Used
+### 2. Technologies Used
 
 
 
-\- Python 3.12
+- Python 3.12
+- LangChain
 
-\- LangChain
+- Ollama
 
-\- Ollama
+- Llama 3.2 3B
 
-\- Llama 3.2 3B
+- Qwen3 Embedding 0.6B
 
-\- Qwen3 Embedding 0.6B
+- ChromaDB
 
-\- ChromaDB
+- BM25
 
-\- BM25
+- CrossEncoder
 
-\- CrossEncoder
-
-\- Streamlit
-
-
-
-\### 3. Main Features
+- Streamlit
 
 
 
-\- Upload multiple university PDF documents.
-
-\- Extract and process PDF content.
-
-\- Retrieve relevant information using vector search.
-
-\- Retrieve information using BM25 keyword search.
-
-\- Combine results using Reciprocal Rank Fusion (RRF).
-
-\- Rerank documents using CrossEncoder.
-
-\- Generate answers using Llama 3.2.
-
-\- Display document names and page numbers as sources.
-
-\- Compare Basic RAG and Enhanced RAG.
+### 3. Main Features
 
 
 
-\### 4. Project Structure
+- Upload multiple university PDF documents.
+
+- Extract and process PDF content.
+
+- Retrieve relevant information using vector search.
+
+- Retrieve information using BM25 keyword search.
+
+- Combine results using Reciprocal Rank Fusion (RRF).
+
+- Rerank documents using CrossEncoder.
+
+- Generate answers using Llama 3.2.
+
+- Display document names and page numbers as sources.
+
+- Compare Basic RAG and Enhanced RAG.
+
+
+
+### 4. Project Structure
 
 
 
@@ -110,7 +109,7 @@ University\_RAG\_Assistant/
 
 
 
-\### 5. Installation
+### 5. Installation
 
 
 
@@ -178,17 +177,17 @@ ollama pull qwen3-embedding:0.6b
 
 
 
-\### 6. How to Run the Project
+### 6. How to Run the Project
 
 
 
-\*\*Step 1:\*\* Place university PDF documents inside the
+**Step 1:** Place university PDF documents inside the
 
 `documents` folder.
 
 
 
-\*\*Step 2:\*\* Process the documents:
+**Step 2:** Process the documents:
 
 
 
@@ -200,7 +199,7 @@ python ingest.py
 
 
 
-\*\*Step 3:\*\* Start the Streamlit application:
+**Step 3:** Start the Streamlit application:
 
 
 
@@ -212,13 +211,13 @@ streamlit run app.py
 
 
 
-\*\*Step 4:\*\* Upload PDF documents and ask questions
+**Step 4:** Upload PDF documents and ask questions
 
 through the application.
 
 
 
-\### 7. Evaluation
+### 7. Evaluation
 
 
 
@@ -226,13 +225,13 @@ The system compares Basic RAG and Enhanced RAG using:
 
 
 
-\- Recall@5
+- Recall@5
 
-\- Mean Reciprocal Rank (MRR)
+- Mean Reciprocal Rank (MRR)
 
-\- Answer Correctness
+- Answer Correctness
 
-\- Average Response Time (Latency)
+- Average Response Time (Latency)
 
 
 
@@ -254,7 +253,7 @@ The experimental results are saved in
 
 
 
-\### 8.Expected Outcome
+### 8.Expected Outcome
 
 
 
