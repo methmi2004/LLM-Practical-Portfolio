@@ -1,0 +1,21 @@
+
+[
+    {
+        "question": "What are the university attendance requirements?",
+        "reference_answer": "Write the verified answer from your handbook.",
+        "relevant_sources": [
+            "handbook.pdf"
+        ],
+        "basic_correct": null,
+        "enhanced_correct": null
+    },
+    {
+        "question": "What are the assignment submission requirements?",
+        "reference_answer": "Write the verified answer from your assignment brief.",
+        "relevant_sources": [
+            "assignment.pdf"
+        ],
+        "basic_correct": null,
+        "enhanced_correct": null
+    }
+]
