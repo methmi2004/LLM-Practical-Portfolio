@@ -1,10 +1,4 @@
-
-
-\---
-
-
-
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
@@ -24,37 +18,26 @@ The project demonstrates how Large Language Models (LLMs) can use external tools
 
 
 
-\## 2. Technologies Used
+## 2. Technologies Used
 
 
 
 | Technology | Purpose |
-
 |---|---|
-
 | Python | Main programming language |
-
 | Ollama | Runs the local language model |
-
 | Llama 3.2 3B | Local AI language model |
-
 | LangChain | AI agent and tool integration |
-
 | PyAutoGUI | Keyboard automation |
-
 | PyGetWindow | Windows application management |
-
 | Tkinter | Clipboard operations |
-
 | Psutil | System memory information |
-
 | pathlib | File and directory management |
-
 | Subprocess | Launch Windows applications |
 
 
 
-\## 3. Project Features
+## 3. Project Features
 
 
 
@@ -62,19 +45,19 @@ The AI agent supports six tools:
 
 
 
-\### 1. Calculator Tool
+### 1. Calculator Tool
 
 
 
-\- Opens Windows Calculator.
+- Opens Windows Calculator.
 
-\- Accepts mathematical expressions.
+- Accepts mathematical expressions.
 
-\- Automatically enters the expression.
+- Automatically enters the expression.
 
-\- Performs the calculation.
+- Performs the calculation.
 
-\- Retrieves the displayed result using the clipboard.
+- Retrieves the displayed result using the clipboard.
 
 
 
@@ -94,15 +77,15 @@ The answer is 100.
 
 
 
-\### 2. Date and Time Tool
+### 2. Date and Time Tool
 
 
 
-\- Retrieves the current system date.
+- Retrieves the current system date.
 
-\- Retrieves the current system time.
+- Retrieves the current system time.
 
-\- Displays the result in a readable format.
+- Displays the result in a readable format.
 
 
 
@@ -122,15 +105,15 @@ Date: YYYY-MM-DD, Time: HH:MM:SS
 
 
 
-\### 3. Notepad Tool
+### 3. Notepad Tool
 
 
 
-\- Opens Windows Notepad.
+- Opens Windows Notepad.
 
-\- Copies the user-provided text to the clipboard.
+- Copies the user-provided text to the clipboard.
 
-\- Automatically pastes the text into Notepad.
+- Automatically pastes the text into Notepad.
 
 
 
@@ -154,17 +137,17 @@ Hello Students
 
 
 
-\### 4. File Search Tool
+### 4. File Search Tool
 
 
 
-\- Searches for files in a specified directory.
+- Searches for files in a specified directory.
 
-\- Supports file names and extensions.
+- Supports file names and extensions.
 
-\- Searches subdirectories recursively.
+- Searches subdirectories recursively.
 
-\- Displays up to 100 matching files.
+- Displays up to 100 matching files.
 
 
 
@@ -184,19 +167,19 @@ Displays the matching PDF files found in the specified directory.
 
 
 
-\### 5. File Creation Tool
+### 5. File Creation Tool
 
 
 
-\- Creates a text file in a specified directory.
+- Creates a text file in a specified directory.
 
-\- Accepts a filename and file content.
+- Accepts a filename and file content.
 
-\- Automatically creates the directory if it does not exist.
+- Automatically creates the directory if it does not exist.
 
-\- Prevents overwriting existing files.
+- Prevents overwriting existing files.
 
-\- Supports only `.txt` files.
+- Supports only `.txt` files.
 
 
 
@@ -228,7 +211,7 @@ Hello World
 
 
 
-\### 6. System Information Tool
+### 6. System Information Tool
 
 
 
@@ -236,15 +219,15 @@ Retrieves the following computer specifications:
 
 
 
-\- Operating system
+- Operating system
 
-\- Operating system version
+- Operating system version
 
-\- Processor information
+- Processor information
 
-\- Total RAM
+- Total RAM
 
-\- Available RAM
+- Available RAM
 
 
 
@@ -264,11 +247,11 @@ Displays the computer's system information.
 
 
 
-\---
+---
 
 
 
-\## 4. Project Requirements
+## 4. Project Requirements
 
 
 
@@ -292,7 +275,7 @@ The Calculator and Notepad automation features are specifically designed for Win
 
 
 
-\## 5. Install Ollama
+## 5. Install Ollama
 
 
 
@@ -360,11 +343,11 @@ If Ollama is already running as a background service, this command is not necess
 
 
 
-\## 6. Project Setup
+## 6. Project Setup
 
 
 
-\### Step 1: Create a Project Folder
+### Step 1: Create a Project Folder
 
 
 
@@ -384,7 +367,7 @@ Calculator-Agent/
 
 
 
-\### Step 2: Open the Project
+### Step 2: Open the Project
 
 
 
@@ -392,7 +375,7 @@ Open the project folder using Visual Studio Code.
 
 
 
-\### Step 3: Create the Python File
+### Step 3: Create the Python File
 
 
 
@@ -412,7 +395,7 @@ Copy the complete calculator agent source code into this file.
 
 
 
-\### Step 4: Create a Virtual Environment (Recommended)
+### Step 4: Create a Virtual Environment (Recommended)
 
 
 
@@ -452,7 +435,7 @@ rag\_env\\Scripts\\activate.bat
 
 
 
-\### Step 5: Install Required Libraries
+### Step 5: Install Required Libraries
 
 
 
@@ -476,7 +459,7 @@ If Tkinter is unavailable, install a Python distribution that includes Tcl/Tk su
 
 
 
-\### Step 6: Verify Installation
+### Step 6: Verify Installation
 
 
 
@@ -500,7 +483,7 @@ pip show psutil
 
 
 
-\## 7. Project Structure
+## 7. Project Structure
 
 
 
@@ -536,7 +519,7 @@ The virtual environment should not be uploaded to GitHub.
 
 
 
-\## 8. Requirements File
+## 8. Requirements File
 
 
 
@@ -576,7 +559,7 @@ Note: Tkinter is provided by the Python installation and is not installed throug
 
 
 
-\## 9. How to Run the Project
+## 9. How to Run the Project
 
 
 
@@ -584,7 +567,7 @@ Follow these steps to execute the AI agent.
 
 
 
-\### Step 1: Open the Project Folder
+### Step 1: Open the Project Folder
 
 
 
@@ -592,7 +575,7 @@ Open the Calculator-Agent folder in Visual Studio Code.
 
 
 
-\### Step 2: Activate the Virtual Environment
+### Step 2: Activate the Virtual Environment
 
 
 
@@ -604,7 +587,7 @@ Open the Calculator-Agent folder in Visual Studio Code.
 
 
 
-\### Step 3: Check Ollama
+### Step 3: Check Ollama
 
 
 
@@ -620,7 +603,7 @@ Make sure `llama3.2:3b` is available.
 
 
 
-\### Step 4: Run the Python Program
+### Step 4: Run the Python Program
 
 
 
@@ -632,7 +615,7 @@ python calculator\_agent.py
 
 
 
-\### Step 5: Interact with the AI Agent
+### Step 5: Interact with the AI Agent
 
 
 
@@ -692,11 +675,11 @@ exit
 
 
 
-\---
+---
 
 
 
-\## 10. Testing the AI Agent
+## 10. Testing the AI Agent
 
 
 
@@ -705,24 +688,17 @@ The following test cases are based on the Multiple Tools Exercise in the PUSL 32
 
 
 | No. | Test Query | Expected Output |
-
 |---|---|---|
-
 | 1 | Calculate 25 \* 4 | Calculator returns 100 |
-
 | 2 | What is the date today? | Displays current date and time |
-
 | 3 | Open Notepad and write Hello Students | Opens Notepad and writes the text |
-
 | 4 | Find all PDF files in D:\\MSC AI | Displays matching PDF files |
-
 | 5 | Create a file called test.txt in D:\\MSC AI with Hello World | Creates test.txt containing Hello World |
-
 | 6 | Show my computer specifications | Displays operating system, processor and RAM |
 
 
 
-\### Additional Test Queries
+### Additional Test Queries
 
 
 
@@ -730,7 +706,7 @@ The following queries can also be used to test the tools.
 
 
 
-\*\*Calculator:\*\*
+**Calculator:**
 
 
 
@@ -750,7 +726,7 @@ Calculate 100 / 5
 
 
 
-\*\*Date and Time:\*\*
+**Date and Time:**
 
 
 
@@ -762,7 +738,7 @@ Tell me the current date and time.
 
 
 
-\*\*Notepad:\*\*
+**Notepad:**
 
 
 
@@ -774,7 +750,7 @@ Open Notepad and write Welcome to PUSL 3205.
 
 
 
-\*\*File Search:\*\*
+**File Search:**
 
 
 
@@ -786,7 +762,7 @@ Find all TXT files in C:\\Users
 
 
 
-\*\*File Creation:\*\*
+**File Creation:**
 
 
 
@@ -798,7 +774,7 @@ Create a file called notes.txt in D:\\MSC AI with AI Agent Project.
 
 
 
-\*\*System Information:\*\*
+**System Information:**
 
 
 
@@ -814,7 +790,7 @@ Show my computer specifications.
 
 
 
-\## 11. How the AI Agent Works
+## 11. How the AI Agent Works
 
 
 
@@ -838,7 +814,7 @@ The project follows a tool-using AI agent architecture.
 
 
 
-\### Agent Architecture
+### Agent Architecture
 
 
 
@@ -922,53 +898,53 @@ Calculator Date/Time Notepad  File Search
 
 
 
-\## 12. Important Notes and Limitations
+## 12. Important Notes and Limitations
 
 
 
-\- This project is designed for Windows.
+- This project is designed for Windows.
 
-\- Ollama must be installed and the required model must be available.
+- Ollama must be installed and the required model must be available.
 
-\- An internet connection is required for initial software and model downloads, but normal inference runs locally.
+- An internet connection is required for initial software and model downloads, but normal inference runs locally.
 
-\- Windows Calculator and Notepad must be accessible.
+- Windows Calculator and Notepad must be accessible.
 
-\- PyAutoGUI requires access to the desktop and keyboard.
+- PyAutoGUI requires access to the desktop and keyboard.
 
-\- The Calculator tool depends on Windows Calculator keyboard automation and clipboard behavior.
+- The Calculator tool depends on Windows Calculator keyboard automation and clipboard behavior.
 
-\- File search requires a valid directory and appropriate access permissions.
+- File search requires a valid directory and appropriate access permissions.
 
-\- File creation does not overwrite existing files.
+- File creation does not overwrite existing files.
 
-\- Only `.txt` files can be created using the file creation tool.
+- Only `.txt` files can be created using the file creation tool.
 
-\- The file search tool returns a maximum of 100 matching files.
+- The file search tool returns a maximum of 100 matching files.
 
-\- The system information tool retrieves information from the computer running the Python program.
-
-
-
-\*\*Security considerations:\*\*
+- The system information tool retrieves information from the computer running the Python program.
 
 
 
-\- Run the program only in directories where you have permission to access or create files.
-
-\- Do not use untrusted input to automate sensitive desktop operations.
-
-\- Review file paths and content before creating files.
-
-\- The mathematical expression validator restricts calculator input to basic arithmetic characters; it does not evaluate expressions using Python.
+**Security considerations:**
 
 
 
-\## 13. Troubleshooting
+- Run the program only in directories where you have permission to access or create files.
+
+- Do not use untrusted input to automate sensitive desktop operations.
+
+- Review file paths and content before creating files.
+
+- The mathematical expression validator restricts calculator input to basic arithmetic characters; it does not evaluate expressions using Python.
 
 
 
-\### Problem 1: Model Not Found
+## 13. Troubleshooting
+
+
+
+### Problem 1: Model Not Found
 
 
 
@@ -996,7 +972,7 @@ ollama pull llama3.2:3b
 
 
 
-\### Problem 2: Ollama Connection Error
+### Problem 2: Ollama Connection Error
 
 
 
@@ -1040,7 +1016,7 @@ http://localhost:11434
 
 
 
-\### Problem 3: Module Not Found
+### Problem 3: Module Not Found
 
 
 
@@ -1072,7 +1048,7 @@ pip install -r requirements.txt
 
 
 
-\### Problem 4: Calculator Window Not Found
+### Problem 4: Calculator Window Not Found
 
 
 
@@ -1080,11 +1056,11 @@ Possible causes:
 
 
 
-\- Windows Calculator did not open.
+- Windows Calculator did not open.
 
-\- Calculator is still loading.
+- Calculator is still loading.
 
-\- The window title could not be detected.
+- The window title could not be detected.
 
 
 
@@ -1096,7 +1072,7 @@ Check that Windows Calculator is installed and accessible. Try increasing the wa
 
 
 
-\### Problem 5: Clipboard Error
+### Problem 5: Clipboard Error
 
 
 
@@ -1104,11 +1080,11 @@ Possible causes:
 
 
 
-\- Calculator did not copy the result.
+- Calculator did not copy the result.
 
-\- Clipboard access failed.
+- Clipboard access failed.
 
-\- The Calculator interface behaves differently on the installed Windows version.
+- The Calculator interface behaves differently on the installed Windows version.
 
 
 
@@ -1120,7 +1096,7 @@ Check that the Calculator window is active and that clipboard access is working.
 
 
 
-\### Problem 6: Directory Does Not Exist
+### Problem 6: Directory Does Not Exist
 
 
 
@@ -1156,7 +1132,7 @@ D:\\MSC AI
 
 
 
-\### Problem 7: Permission Error
+### Problem 7: Permission Error
 
 
 
@@ -1172,7 +1148,7 @@ Use a directory where your Windows account has the necessary permissions.
 
 
 
-\## 14. Expected Outcome
+## 14. Expected Outcome
 
 
 
@@ -1184,27 +1160,27 @@ The project demonstrates:
 
 
 
-\- Local Large Language Model integration.
+- Local Large Language Model integration.
 
-\- LangChain agent development.
+- LangChain agent development.
 
-\- Tool creation using the `@tool` decorator.
+- Tool creation using the `@tool` decorator.
 
-\- Multiple tool registration.
+- Multiple tool registration.
 
-\- AI-based tool selection.
+- AI-based tool selection.
 
-\- Windows application automation.
+- Windows application automation.
 
-\- File and directory operations.
+- File and directory operations.
 
-\- System information retrieval.
+- System information retrieval.
 
-\- Interactive AI agent execution.
+- Interactive AI agent execution.
 
 
 
-\## 15. Future Improvements
+## 15. Future Improvements
 
 
 
@@ -1236,47 +1212,7 @@ These improvements can be explored in the subsequent sections of the PUSL 3205 l
 
 
 
-\## 16. Author and Course Information
-
-
-
-\*\*Course:\*\* PUSL 3205 – Large Language Models and Generative AI
-
-
-
-\*\*Project:\*\* Building a Tool-Using AI Agent with Ollama
-
-
-
-\*\*Part:\*\* Part A – Calculator Agent
-
-
-
-\*\*Exercise:\*\* Expand with Multiple Tools
-
-
-
-\*\*Language:\*\* Python
-
-
-
-\*\*LLM:\*\* Llama 3.2 3B
-
-
-
-\*\*Framework:\*\* LangChain
-
-
-
-\*\*Local Model Runtime:\*\* Ollama
-
-
-
-\---
-
-
-
-\## 17. Conclusion
+## 16. Conclusion
 
 
 
