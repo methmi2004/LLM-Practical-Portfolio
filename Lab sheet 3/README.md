@@ -1,10 +1,9 @@
-\# PUSL 3205 – Lab Sheet 03
 
-\# Developing a Tiny Transformer Language Model
-
+# Developing a Tiny Transformer Language Model
 
 
-\## 1. Introduction
+
+## 1. Introduction
 
 
 
@@ -20,75 +19,67 @@ The project uses a small character-level Transformer model to learn patterns fro
 
 
 
-\## 2. Objectives
+## 2. Objectives
 
 
 
-\- Load and explore the TinyStories dataset.
+- Load and explore the TinyStories dataset.
 
-\- Understand the structure and length of text data.
+- Understand the structure and length of text data.
 
-\- Perform character-level text preprocessing.
+- Perform character-level text preprocessing.
 
-\- Convert text characters into numerical token IDs.
+- Convert text characters into numerical token IDs.
 
-\- Prepare input and target sequences for training.
+- Prepare input and target sequences for training.
 
-\- Build a small Transformer language model using PyTorch.
+- Build a small Transformer language model using PyTorch.
 
-\- Train the model using training and validation data.
+- Train the model using training and validation data.
 
-\- Monitor training and validation loss.
+- Monitor training and validation loss.
 
-\- Evaluate the model using validation loss and perplexity.
+- Evaluate the model using validation loss and perplexity.
 
-\- Generate new text using the trained model.
+- Generate new text using the trained model.
 
-\- Save the trained model checkpoint.
+- Save the trained model checkpoint.
 
 
 
-\## 3. Technologies and Libraries Used
+## 3. Technologies and Libraries Used
 
 
 
 | Technology / Library | Purpose |
-
 |---|---|
-
 | Python | Main programming language |
-
 | Google Colab | Cloud-based development environment |
-
 | PyTorch | Building and training the Transformer model |
-
 | Hugging Face Datasets | Loading the TinyStories dataset |
-
 | NumPy | Numerical calculations and data analysis |
-
 | Matplotlib | Visualizing story lengths and training results |
-
 | Math | Calculating model perplexity |
 
 
 
-\## 4. Dataset
+## 4. Dataset
 
 
 
-\*\*Dataset Name:\*\* TinyStories
+**Dataset Name:** TinyStories
 
 
 
-\*\*Dataset Source:\*\* Hugging Face
+**Dataset Source:** Hugging Face
 
 
 
-\*\*Dataset ID:\*\* `roneneldan/TinyStories`
+**Dataset ID:** `roneneldan/TinyStories`
 
 
 
-\*\*Dataset Link:\*\* https://huggingface.co/datasets/roneneldan/TinyStories
+**Dataset Link:** https://huggingface.co/datasets/roneneldan/TinyStories
 
 
 
@@ -100,25 +91,25 @@ For this practical, a smaller subset of the dataset was selected to reduce the c
 
 
 
-\### Dataset Selection
+### Dataset Selection
 
 
 
-\- Training dataset: 1,000 stories.
+- Training dataset: 1,000 stories.
 
-\- Validation dataset: 200 stories.
+- Validation dataset: 200 stories.
 
-\- Training data was loaded using streaming.
+- Training data was loaded using streaming.
 
-\- Validation data was also loaded using streaming.
-
-
-
-\## 5. Implementation and Practical Tasks
+- Validation data was also loaded using streaming.
 
 
 
-\### Task 01 – Check the Environment and GPU Availability
+## 5. Implementation and Practical Tasks
+
+
+
+### Task 01 – Check the Environment and GPU Availability
 
 
 
@@ -130,25 +121,25 @@ The notebook checks:
 
 
 
-\- PyTorch version.
+- PyTorch version.
 
-\- GPU availability.
+- GPU availability.
 
-\- GPU device name.
+- GPU device name.
 
-\- Whether the system is using CPU or GPU.
-
-
-
-\*\*Result:\*\*
+- Whether the system is using CPU or GPU.
 
 
 
-\- PyTorch Version: 2.14.1+cu130
+**Result:**
 
-\- GPU Available: True
 
-\- GPU: Tesla T4
+
+- PyTorch Version: 2.14.1+cu130
+
+- GPU Available: True
+
+- GPU: Tesla T4
 
 
 
@@ -156,7 +147,7 @@ A GPU is useful because it can accelerate the mathematical calculations required
 
 
 
-\### Task 02 – Install and Import Required Libraries
+### Task 02 – Install and Import Required Libraries
 
 
 
@@ -168,25 +159,25 @@ Libraries used:
 
 
 
-\- torch
+- torch
 
-\- torch.nn
+- torch.nn
 
-\- torch.nn.functional
+- torch.nn.functional
 
-\- matplotlib
+- matplotlib
 
-\- numpy
+- numpy
 
-\- datasets
+- datasets
 
-\- itertools
+- itertools
 
-\- math
+- math
 
-\- time
+- time
 
-\- os
+- os
 
 
 
@@ -194,7 +185,7 @@ These libraries support dataset loading, numerical operations, Transformer devel
 
 
 
-\### Task 03 – Load the TinyStories Dataset
+### Task 03 – Load the TinyStories Dataset
 
 
 
@@ -210,7 +201,7 @@ Only the first 1,000 stories were selected for this practical.
 
 
 
-\*\*Result:\*\*
+**Result:**
 
 
 
@@ -218,7 +209,7 @@ Number of training stories: 1,000
 
 
 
-\### Task 04 – Explore Sample Stories
+### Task 04 – Explore Sample Stories
 
 
 
@@ -230,13 +221,13 @@ This step helps to identify:
 
 
 
-\- How stories are written.
+- How stories are written.
 
-\- How sentences are structured.
+- How sentences are structured.
 
-\- How paragraphs are separated.
+- How paragraphs are separated.
 
-\- What type of vocabulary is used.
+- What type of vocabulary is used.
 
 
 
@@ -244,7 +235,7 @@ The selected stories contain simple sentences, characters, and everyday situatio
 
 
 
-\### Task 05 – Analyze Story Lengths
+### Task 05 – Analyze Story Lengths
 
 
 
@@ -256,13 +247,13 @@ The following statistical measurements were identified:
 
 
 
-\- Shortest story.
+- Shortest story.
 
-\- Longest story.
+- Longest story.
 
-\- Average story length.
+- Average story length.
 
-\- Median story length.
+- Median story length.
 
 
 
@@ -270,20 +261,15 @@ A histogram was created using Matplotlib to visualize the distribution of story 
 
 
 
-\*\*Results:\*\*
+**Results:**
 
 
 
 | Measurement | Result |
-
 |---|---:|
-
 | Shortest story | 274 characters |
-
 | Longest story | 4,123 characters |
-
 | Average story length | 941.64 characters |
-
 | Median story length | 814 characters |
 
 
@@ -292,7 +278,7 @@ The histogram helps to understand how story lengths are distributed within the s
 
 
 
-\### Task 06 – Perform Character-Level Tokenization
+### Task 06 – Perform Character-Level Tokenization
 
 
 
@@ -308,9 +294,9 @@ Then, unique characters were identified and assigned numerical IDs using two dic
 
 
 
-\- `stoi`: Converts characters into numerical IDs.
+- `stoi`: Converts characters into numerical IDs.
 
-\- `itos`: Converts numerical IDs back into characters.
+- `itos`: Converts numerical IDs back into characters.
 
 
 
@@ -318,13 +304,13 @@ An unknown token was also created to handle characters that were not included in
 
 
 
-\*\*Results:\*\*
+**Results:**
 
 
 
-\- Total characters: 943,638
+- Total characters: 943,638
 
-\- Vocabulary size: 76
+- Vocabulary size: 76
 
 
 
@@ -332,7 +318,7 @@ The numerical representation allows the Transformer model to process text data.
 
 
 
-\### Task 07 – Prepare Validation Data
+### Task 07 – Prepare Validation Data
 
 
 
@@ -348,13 +334,13 @@ Characters that were not found in the training vocabulary were assigned the unkn
 
 
 
-\*\*Results:\*\*
+**Results:**
 
 
 
-\- Validation stories: 200
+- Validation stories: 200
 
-\- Validation characters: 155,594
+- Validation characters: 155,594
 
 
 
@@ -362,7 +348,7 @@ Validation data is used to evaluate the model's performance on data that was not
 
 
 
-\### Task 08 – Prepare Input and Target Sequences
+### Task 08 – Prepare Input and Target Sequences
 
 
 
@@ -374,9 +360,9 @@ The following parameters were used:
 
 
 
-\- Block size: 128
+- Block size: 128
 
-\- Batch size: 32
+- Batch size: 32
 
 
 
@@ -388,13 +374,13 @@ The input sequence contains the original characters, while the target sequence c
 
 
 
-\*\*Results:\*\*
+**Results:**
 
 
 
-\- Input shape: (32, 128)
+- Input shape: (32, 128)
 
-\- Target shape: (32, 128)
+- Target shape: (32, 128)
 
 
 
@@ -402,7 +388,7 @@ This process teaches the model to predict the next character based on the previo
 
 
 
-\### Task 09 – Build the Tiny Transformer Model
+### Task 09 – Build the Tiny Transformer Model
 
 
 
@@ -433,19 +419,12 @@ The model uses the following configuration:
 
 
 | Parameter | Value |
-
 |---|---:|
-
 | Embedding dimension | 128 |
-
 | Number of attention heads | 4 |
-
 | Number of Transformer layers | 2 |
-
 | Dropout | 0.1 |
-
 | Block size | 128 |
-
 | Vocabulary size | 76 |
 
 
@@ -454,7 +433,7 @@ The Transformer architecture learns relationships between characters and uses th
 
 
 
-\### Task 10 – Initialize the Model and Optimizer
+### Task 10 – Initialize the Model and Optimizer
 
 
 
@@ -466,15 +445,15 @@ The AdamW optimizer was used to update the model parameters during training.
 
 
 
-\*\*Optimizer Configuration:\*\*
+**Optimizer Configuration:**
 
 
 
-\- Optimizer: AdamW
+- Optimizer: AdamW
 
-\- Learning rate: 0.0003
+- Learning rate: 0.0003
 
-\- Weight decay: 0.01
+- Weight decay: 0.01
 
 
 
@@ -482,7 +461,7 @@ Gradient clipping was also included during training to help control large gradie
 
 
 
-\*\*Result:\*\*
+**Result:**
 
 
 
@@ -494,7 +473,7 @@ The model was successfully initialized and configured to run using the available
 
 
 
-\### Task 11 – Test the Model Before Training
+### Task 11 – Test the Model Before Training
 
 
 
@@ -506,13 +485,13 @@ The model generated logits and calculated the initial cross-entropy loss.
 
 
 
-\*\*Results:\*\*
+**Results:**
 
 
 
-\- Logits shape: (32, 128, 76)
+- Logits shape: (32, 128, 76)
 
-\- Initial loss: 4.3685
+- Initial loss: 4.3685
 
 
 
@@ -520,7 +499,7 @@ This step confirms that the model can process input sequences and calculate the 
 
 
 
-\### Task 12 – Train the Transformer Model
+### Task 12 – Train the Transformer Model
 
 
 
@@ -533,19 +512,12 @@ The following training settings were used:
 
 
 | Parameter | Value |
-
 |---|---:|
-
 | Maximum iterations | 500 |
-
 | Evaluation interval | 100 |
-
 | Batch size | 32 |
-
 | Block size | 128 |
-
 | Learning rate | 0.0003 |
-
 | Optimizer | AdamW |
 
 
@@ -570,24 +542,17 @@ During training:
 
 
 
-\*\*Training Results:\*\*
+**Training Results:**
 
 
 
 | Training Step | Training Loss | Validation Loss |
-
 |---|---:|---:|
-
 | 0 | 4.0752 | 4.0727 |
-
 | 100 | 2.4652 | 2.4600 |
-
 | 200 | 2.2967 | 2.3059 |
-
 | 300 | 2.1030 | 2.0975 |
-
 | 400 | 1.9199 | 1.8895 |
-
 | 499 | 1.7954 | 1.7613 |
 
 
@@ -600,7 +565,7 @@ The results show that both training and validation loss decreased during trainin
 
 
 
-\### Task 13 – Visualize Training and Validation Loss
+### Task 13 – Visualize Training and Validation Loss
 
 
 
@@ -612,11 +577,11 @@ A line graph was created using:
 
 
 
-\- Training steps.
+- Training steps.
 
-\- Training loss.
+- Training loss.
 
-\- Validation loss.
+- Validation loss.
 
 
 
@@ -636,7 +601,7 @@ The decreasing loss values indicate that the model improved its next-character p
 
 
 
-\### Task 14 – Evaluate the Model Using Perplexity
+### Task 14 – Evaluate the Model Using Perplexity
 
 
 
@@ -656,18 +621,14 @@ Formula:
 
 
 
-\*\*Final Results:\*\*
+**Final Results:**
 
 
 
 | Evaluation Metric | Result |
-
 |---|---:|
-
 | Final Training Loss | 1.7988 |
-
 | Final Validation Loss | 1.7609 |
-
 | Validation Perplexity | 5.8177 |
 
 
@@ -680,7 +641,7 @@ These results provide an indication of how well the model learned the character 
 
 
 
-\### Task 15 – Generate New Text
+### Task 15 – Generate New Text
 
 
 
@@ -696,11 +657,11 @@ The following settings were used:
 
 
 
-\- Prompt: `Once upon a time`
+- Prompt: `Once upon a time`
 
-\- Maximum new tokens: 300
+- Maximum new tokens: 300
 
-\- Temperature: 0.8
+- Temperature: 0.8
 
 
 
@@ -708,7 +669,7 @@ The model uses softmax probabilities and random sampling to select the next char
 
 
 
-\*\*Generated Output:\*\*
+**Generated Output:**
 
 
 
@@ -724,7 +685,7 @@ The generated output demonstrates that the trained model can produce new text. H
 
 
 
-\### Task 16 – Save the Trained Model
+### Task 16 – Save the Trained Model
 
 
 
@@ -736,13 +697,13 @@ The checkpoint contains:
 
 
 
-\- Model state dictionary.
+- Model state dictionary.
 
-\- Model configuration.
+- Model configuration.
 
-\- Character-to-ID dictionary (`stoi`).
+-  Character-to-ID dictionary (`stoi`).
 
-\- ID-to-character dictionary (`itos`).
+- ID-to-character dictionary (`itos`).
 
 
 
@@ -762,7 +723,7 @@ Finally, the Google Colab file download function was used to download the saved 
 
 
 
-\## 6. Results and Discussion
+## 6. Results and Discussion
 
 
 
@@ -798,7 +759,7 @@ Overall, the practical demonstrates the basic workflow of developing, training, 
 
 
 
-\## 7. Conclusion
+## 7. Conclusion
 
 
 
@@ -818,7 +779,7 @@ Although the generated stories were not completely accurate, the practical helpe
 
 
 
-\## 8. Project Structure
+## 8. Project Structure
 
 
 
@@ -852,11 +813,11 @@ PUSL3205\_Lab03/
 
 
 
-\*Note: The structure above is a suggested organization for the project repository. Place the notebook, loss graph, and model checkpoint in the corresponding folders when organizing the GitHub repository.\*
+*Note: The structure above is a suggested organization for the project repository. Place the notebook, loss graph, and model checkpoint in the corresponding folders when organizing the GitHub repository.*
 
 
 
-\## 9. How to Run the Project
+## 9. How to Run the Project
 
 
 
@@ -886,7 +847,7 @@ PUSL3205\_Lab03/
 
 
 
-\## 10. References
+## 10. References
 
 
 
@@ -900,21 +861,11 @@ PUSL3205\_Lab03/
 
 
 
-\---
+---
+
+**Programming Language:** Python
 
 
 
-\*\*Module:\*\* PUSL 3205 – Large Language Models and Generative AI
-
-
-
-\*\*Practical:\*\* Lab Sheet 03 – Developing a Tiny Transformer Language Model
-
-
-
-\*\*Programming Language:\*\* Python
-
-
-
-\*\*Development Environment:\*\* Google Colab
+**Development Environment:** Google Colab
 
